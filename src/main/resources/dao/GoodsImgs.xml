@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.goods.api.dao.GoodsImgsDao">
+
+    <select id="findList" parameterType="com.goods.api.dto.GoodsImgsDTO" resultType="com.goods.api.dto.GoodsImgsDTO">
+        select
+        goodsImgs.*,
+        goods.name
+        from good_imgs goodsImgs
+        left join goods goods on goodsImgs.good_id = goods.id
+        <where>
+            <if test="id != null and id != ''">and goodsImgs.id = #{id}</if>
+            <if test="imgUrl != null and imgUrl != ''">and goodsImgs.img_url = #{imgUrl}</if>
+            <if test="goodId != null and goodId != ''">and goodsImgs.good_id = #{goodId}</if>
+            <if test="name != null and name != ''">and goods.name like concat('%',#{name},'%')</if>
+        </where>
+        <if test="current != null and pageSize != null">
+            limit #{current},#{pageSize}
+        </if>
+    </select>
+
+    <select id="findPageCount" parameterType="com.goods.api.dto.GoodsImgsDTO" resultType="java.lang.Integer">
+        select count(*) from good_imgs goodsImgs
+        left join goods goods on goodsImgs.good_id = goods.id
+        <where>
+            <if test="id != null and id != ''">and goodsImgs.id = #{id}</if>
+            <if test="imgUrl != null and imgUrl != ''">and goodsImgs.img_url = #{imgUrl}</if>
+            <if test="goodId != null and goodId != ''">and goodsImgs.good_id = #{goodId}</if>
+            <if test="name != null and name != ''">and goods.name like concat('%',#{name},'%')</if>
+        </where>
+    </select>
+
+</mapper>

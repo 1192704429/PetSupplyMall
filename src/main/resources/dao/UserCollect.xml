@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.goods.api.dao.UserCollectDao">
+
+    <select id="findList" parameterType="com.goods.api.dto.UserCollectDTO" resultType="com.goods.api.dto.UserCollectDTO">
+        select
+        userCollect.*,
+        goods.name,
+        goods.unit,
+        goods.price,
+        goods.img_url
+        from user_collect userCollect
+        left join goods goods on userCollect.good_id = goods.id
+		left join users users on userCollect.user_id = users.id
+        <where>
+            <if test="id != null and id != ''">and userCollect.id = #{id}</if>
+            <if test="goodId != null and goodId != ''">and userCollect.good_id = #{goodId}</if>
+            <if test="userId != null and userId != ''">and userCollect.user_id = #{userId}</if>
+            <if test="createTime != null and createTime != ''">and userCollect.create_time = #{createTime}</if>
+            <if test="name != null and name != ''">and goods.name like concat('%',#{name},'%')</if>
+            <if test="unit != null and unit != ''">and goods.unit = #{unit}</if>
+            <if test="price != null and price != ''">and goods.price = #{price}</if>
+            <if test="imgUrl != null and imgUrl != ''">and goods.img_url = #{imgUrl}</if>
+        </where>
+        <if test="current != null and pageSize != null">
+            limit #{current},#{pageSize}
+        </if>
+    </select>
+
+    <select id="findPageCount" parameterType="com.goods.api.dto.UserCollectDTO" resultType="java.lang.Integer">
+        select count(*) from user_collect userCollect
+        left join goods goods on userCollect.good_id = goods.id
+		left join users users on userCollect.user_id = users.id
+        <where>
+            <if test="id != null and id != ''">and userCollect.id = #{id}</if>
+            <if test="goodId != null and goodId != ''">and userCollect.good_id = #{goodId}</if>
+            <if test="userId != null and userId != ''">and userCollect.user_id = #{userId}</if>
+            <if test="createTime != null and createTime != ''">and userCollect.create_time = #{createTime}</if>
+            <if test="name != null and name != ''">and goods.name like concat('%',#{name},'%')</if>
+            <if test="unit != null and unit != ''">and goods.unit = #{unit}</if>
+            <if test="price != null and price != ''">and goods.price = #{price}</if>
+            <if test="imgUrl != null and imgUrl != ''">and goods.img_url = #{imgUrl}</if>
+        </where>
+    </select>
+
+</mapper>

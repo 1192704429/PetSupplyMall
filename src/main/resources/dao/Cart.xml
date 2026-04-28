@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.goods.api.dao.CartDao">
+
+    <select id="findList" parameterType="com.goods.api.dto.CartDTO" resultType="com.goods.api.dto.CartDTO">
+        select
+        cart.*,
+        goods.name,
+        goods.price,
+        goods.unit,
+        goods.img_url,
+        goods.id as goodId,
+        users.nick_name,
+        users.head_img
+        from cart cart
+        left join goods goods on cart.good_id = goods.id
+		left join users users on cart.user_id = users.id
+        <where>
+            <if test="id != null and id != ''">and cart.id = #{id}</if>
+            <if test="userId != null and userId != ''">and cart.user_id = #{userId}</if>
+            <if test="goodId != null and goodId != ''">and cart.good_id = #{goodId}</if>
+            <if test="num != null and num != ''">and cart.num = #{num}</if>
+            <if test="createTime != null and createTime != ''">and cart.create_time = #{createTime}</if>
+            <if test="name != null and name != ''">and goods.name like concat('%',#{name},'%')</if>
+            <if test="imgUrl != null and imgUrl != ''">and goods.img_url = #{imgUrl}</if>
+            <if test="nickName != null and nickName != ''">and users.nick_name like concat('%',#{nickName},'%')</if>
+            <if test="headImg != null and headImg != ''">and users.head_img = #{headImg}</if>
+        </where>
+        order by cart.create_time desc
+        <if test="current != null and pageSize != null">
+            limit #{current},#{pageSize}
+        </if>
+    </select>
+
+    <select id="findPageCount" parameterType="com.goods.api.dto.CartDTO" resultType="java.lang.Integer">
+        select count(*) from cart cart
+        left join goods goods on cart.good_id = goods.id
+		left join users users on cart.user_id = users.id
+        <where>
+            <if test="id != null and id != ''">and cart.id = #{id}</if>
+            <if test="userId != null and userId != ''">and cart.user_id = #{userId}</if>
+            <if test="goodId != null and goodId != ''">and cart.good_id = #{goodId}</if>
+            <if test="num != null and num != ''">and cart.num = #{num}</if>
+            <if test="createTime != null and createTime != ''">and cart.create_time = #{createTime}</if>
+            <if test="name != null and name != ''">and goods.name like concat('%',#{name},'%')</if>
+            <if test="imgUrl != null and imgUrl != ''">and goods.img_url = #{imgUrl}</if>
+            <if test="nickName != null and nickName != ''">and users.nick_name like concat('%',#{nickName},'%')</if>
+            <if test="headImg != null and headImg != ''">and users.head_img = #{headImg}</if>
+        </where>
+    </select>
+
+</mapper>

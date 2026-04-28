@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.goods.api.dao.OrderDetailDao">
+
+    <select id="findList" parameterType="com.goods.api.dto.OrderDetailDTO" resultType="com.goods.api.dto.OrderDetailDTO">
+        select
+        orderDetail.*,
+        goods.name,
+        goods.price,
+        goods.unit,
+        goods.img_url
+        from order_detail orderDetail
+        left join goods goods on orderDetail.good_id = goods.id
+        <where>
+            <if test="id != null and id != ''">and orderDetail.id = #{id}</if>
+            <if test="goodId != null and goodId != ''">and orderDetail.good_id = #{goodId}</if>
+            <if test="num != null and num != ''">and orderDetail.num = #{num}</if>
+            <if test="orderId != null and orderId != ''">and orderDetail.order_id = #{orderId}</if>
+            <if test="createTime != null and createTime != ''">and orderDetail.create_time = #{createTime}</if>
+            <if test="name != null and name != ''">and goods.name like concat('%',#{name},'%')</if>
+            <if test="imgUrl != null and imgUrl != ''">and goods.img_url = #{imgUrl}</if>
+        </where>
+        <if test="current != null and pageSize != null">
+            limit #{current},#{pageSize}
+        </if>
+    </select>
+
+    <select id="findPageCount" parameterType="com.goods.api.dto.OrderDetailDTO" resultType="java.lang.Integer">
+        select count(*) from order_detail orderDetail
+        left join goods goods on orderDetail.good_id = goods.id
+        <where>
+            <if test="id != null and id != ''">and orderDetail.id = #{id}</if>
+            <if test="goodId != null and goodId != ''">and orderDetail.good_id = #{goodId}</if>
+            <if test="num != null and num != ''">and orderDetail.num = #{num}</if>
+            <if test="orderId != null and orderId != ''">and orderDetail.order_id = #{orderId}</if>
+            <if test="createTime != null and createTime != ''">and orderDetail.create_time = #{createTime}</if>
+            <if test="name != null and name != ''">and goods.name like concat('%',#{name},'%')</if>
+            <if test="imgUrl != null and imgUrl != ''">and goods.img_url = #{imgUrl}</if>
+        </where>
+    </select>
+
+</mapper>

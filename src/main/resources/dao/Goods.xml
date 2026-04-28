@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.goods.api.dao.GoodsDao">
+
+    <select id="findList" parameterType="com.goods.api.dto.GoodsDTO" resultType="com.goods.api.dto.GoodsDTO">
+        select
+        goods.*,
+        type.type_name
+        from goods goods
+        left join type type on goods.type_id = type.id
+        <where>
+            <if test="id != null and id != ''">and goods.id = #{id}</if>
+            <if test="name != null and name != ''">and goods.name like concat('%',#{name},'%')</if>
+            <if test="info != null and info != ''">and goods.info = #{info}</if>
+            <if test="unit != null and unit != ''">and goods.unit = #{unit}</if>
+            <if test="price != null and price != ''">and goods.price = #{price}</if>
+            <if test="detail != null and detail != ''">and goods.detail = #{detail}</if>
+            <if test="createTime != null and createTime != ''">and goods.create_time = #{createTime}</if>
+            <if test="imgUrl != null and imgUrl != ''">and goods.img_url = #{imgUrl}</if>
+            <if test="typeId != null and typeId != ''">and goods.type_id = #{typeId}</if>
+            <if test="isIndex != null and isIndex != ''">and goods.is_index = #{isIndex}</if>
+            <if test="banner != null and banner != ''">and goods.banner = #{banner}</if>
+            <if test="typeName != null and typeName != ''">and type.type_name like concat('%',#{typeName},'%')</if>
+        </where>
+        <if test="current != null and pageSize != null">
+            limit #{current},#{pageSize}
+        </if>
+    </select>
+
+    <select id="findPageCount" parameterType="com.goods.api.dto.GoodsDTO" resultType="java.lang.Integer">
+        select count(*) from goods goods
+        left join type type on goods.type_id = type.id
+        <where>
+            <if test="id != null and id != ''">and goods.id = #{id}</if>
+            <if test="name != null and name != ''">and goods.name like concat('%',#{name},'%')</if>
+            <if test="info != null and info != ''">and goods.info = #{info}</if>
+            <if test="unit != null and unit != ''">and goods.unit = #{unit}</if>
+            <if test="price != null and price != ''">and goods.price = #{price}</if>
+            <if test="detail != null and detail != ''">and goods.detail = #{detail}</if>
+            <if test="createTime != null and createTime != ''">and goods.create_time = #{createTime}</if>
+            <if test="imgUrl != null and imgUrl != ''">and goods.img_url = #{imgUrl}</if>
+            <if test="typeId != null and typeId != ''">and goods.type_id = #{typeId}</if>
+            <if test="isIndex != null and isIndex != ''">and goods.is_index = #{isIndex}</if>
+            <if test="banner != null and banner != ''">and goods.banner = #{banner}</if>
+            <if test="typeName != null and typeName != ''">and type.type_name like concat('%',#{typeName},'%')</if>
+        </where>
+    </select>
+
+</mapper>

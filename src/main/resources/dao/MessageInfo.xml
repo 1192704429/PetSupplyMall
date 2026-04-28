@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.goods.api.dao.MessageInfoDao">
+
+    <select id="findList" parameterType="com.goods.api.dto.MessageInfoDTO" resultType="com.goods.api.dto.MessageInfoDTO">
+        select
+        messageInfo.*,
+        users.nick_name as stuName,
+        users.head_img stuImg,
+        admins.nick_name as teaName,
+        admins.head_img as teaImg
+        from message_info messageInfo
+        left join users users on messageInfo.send_user_id = users.id
+		left join admins admins on messageInfo.accept_user_id = admins.id
+        <where>
+            <if test="id != null and id != ''">and messageInfo.id = #{id}</if>
+            <if test="info != null and info != ''">and messageInfo.info = #{info}</if>
+            <if test="messageId != null and messageId != ''">and messageInfo.message_id = #{messageId}</if>
+            <if test="position != null and position != ''">and messageInfo.position = #{position}</if>
+            <if test="sendUserId != null and sendUserId != ''">and messageInfo.send_user_id = #{sendUserId}</if>
+            <if test="acceptUserId != null and acceptUserId != ''">and messageInfo.accept_user_id = #{acceptUserId}</if>
+            <if test="createTime != null and createTime != ''">and messageInfo.create_time = #{createTime}</if>
+            <if test="stuName != null and stuName != ''">and users.nick_name like concat('%',#{stuName},'%')</if>
+        </where>
+        order by id asc
+        <if test="current != null and pageSize != null">
+            limit #{current},#{pageSize}
+        </if>
+    </select>
+
+    <select id="findPageCount" parameterType="com.goods.api.dto.MessageInfoDTO" resultType="java.lang.Integer">
+        select count(*) from message_info messageInfo
+        left join users users on messageInfo.send_user_id = users.id
+        left join admins admins on messageInfo.accept_user_id = admins.id
+        <where>
+            <if test="id != null and id != ''">and messageInfo.id = #{id}</if>
+            <if test="info != null and info != ''">and messageInfo.info = #{info}</if>
+            <if test="messageId != null and messageId != ''">and messageInfo.message_id = #{messageId}</if>
+            <if test="position != null and position != ''">and messageInfo.position = #{position}</if>
+            <if test="sendUserId != null and sendUserId != ''">and messageInfo.send_user_id = #{sendUserId}</if>
+            <if test="acceptUserId != null and acceptUserId != ''">and messageInfo.accept_user_id = #{acceptUserId}</if>
+            <if test="createTime != null and createTime != ''">and messageInfo.create_time = #{createTime}</if>
+            <if test="stuName != null and stuName != ''">and users.nick_name like concat('%',#{stuName},'%')</if>
+
+        </where>
+    </select>
+
+</mapper>

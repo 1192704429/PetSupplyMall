@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.goods.api.dao.CommentDao">
+
+    <select id="findList" parameterType="com.goods.api.dto.CommentDTO" resultType="com.goods.api.dto.CommentDTO">
+        select
+        comment.*,
+        orders.order_no,
+        goods.name,
+        users.nick_name,
+        users.head_img
+        from comment comment
+        left join orders orders on comment.order_id = orders.id
+		left join goods goods on comment.goods_id = goods.id
+		left join users users on comment.user_id = users.id
+        <where>
+            <if test="id != null and id != ''">and comment.id = #{id}</if>
+            <if test="orderId != null and orderId != ''">and comment.order_id = #{orderId}</if>
+            <if test="goodsId != null and goodsId != ''">and comment.goods_id = #{goodsId}</if>
+            <if test="userId != null and userId != ''">and comment.user_id = #{userId}</if>
+            <if test="content != null and content != ''">and comment.content = #{content}</if>
+            <if test="createTime != null and createTime != ''">and comment.create_time = #{createTime}</if>
+            <if test="orderNo != null and orderNo != ''">and orders.order_no like concat('%',#{orderNo},'%')</if>
+            <if test="name != null and name != ''">and goods.name like concat('%',#{name},'%')</if>
+            <if test="nickName != null and nickName != ''">and users.nick_name like concat('%',#{nickName},'%')</if>
+        </where>
+        <if test="current != null and pageSize != null">
+            limit #{current},#{pageSize}
+        </if>
+    </select>
+
+    <select id="findPageCount" parameterType="com.goods.api.dto.CommentDTO" resultType="java.lang.Integer">
+        select count(*) from comment comment
+        left join orders orders on comment.order_id = orders.id
+        left join goods goods on comment.goods_id = goods.id
+        left join users users on comment.user_id = users.id
+        <where>
+            <if test="id != null and id != ''">and comment.id = #{id}</if>
+            <if test="orderId != null and orderId != ''">and comment.order_id = #{orderId}</if>
+            <if test="goodsId != null and goodsId != ''">and comment.goods_id = #{goodsId}</if>
+            <if test="userId != null and userId != ''">and comment.user_id = #{userId}</if>
+            <if test="content != null and content != ''">and comment.content = #{content}</if>
+            <if test="createTime != null and createTime != ''">and comment.create_time = #{createTime}</if>
+            <if test="orderNo != null and orderNo != ''">and orders.order_no like concat('%',#{orderNo},'%')</if>
+            <if test="name != null and name != ''">and goods.name like concat('%',#{name},'%')</if>
+            <if test="nickName != null and nickName != ''">and users.nick_name like concat('%',#{nickName},'%')</if>
+        </where>
+    </select>
+
+</mapper>
