@@ -16,7 +16,7 @@
 | 顾客（普通用户） | 用户小程序端 |
 
 
-![功能模块图](https://code-graden-server-dev.oss-cn-beijing.aliyuncs.com/azhou_promotion/img/module_structure/func_module_e7e05ef2717940f3b65f80711ccaf65d.png)
+![功能模块图](docs/images/01-func-module.png)
 
 
 ## 三、技术栈说明
@@ -49,43 +49,43 @@
 
 登录页：输入信息登录宠物商城管理员后台
 
-![登录页：输入信息登录宠物商城管理员后台](https://code-graden-server-dev.oss-cn-beijing.aliyuncs.com/2026-04-27/70c0967c-6a94-4f60-8ff6-cf100bae752d.jpg)
+![登录页：输入信息登录宠物商城管理员后台](docs/images/02-deng-lu.png)
 
 首页展示设置：配置商城首页展示的店铺基础信息
 
-![首页展示设置：配置商城首页展示的店铺基础信息](https://code-graden-server-dev.oss-cn-beijing.aliyuncs.com/2026-04-27/e714c2e4-e199-48d6-8e0d-df343572ca6e.jpg)
+![首页展示设置：配置商城首页展示的店铺基础信息](docs/images/03-shou-ye-zhan-shi-she-zhi.png)
 
 商品分类管理：维护宠物用品的商品分类信息
 
-![商品分类管理：维护宠物用品的商品分类信息](https://code-graden-server-dev.oss-cn-beijing.aliyuncs.com/2026-04-27/f6a1de5d-9ece-4e87-8ef8-cbcc2d9096d7.jpg)
+![商品分类管理：维护宠物用品的商品分类信息](docs/images/04-shang-pin-fen-lei-guan-li.png)
 
 商品管理页：展示商品列表，维护宠物商品信息与上下架
 
-![商品管理页：展示商品列表，维护宠物商品信息与上下架](https://code-graden-server-dev.oss-cn-beijing.aliyuncs.com/2026-04-27/7c7fd25c-71a6-4cea-809c-a676c29f40ab.jpg)
+![商品管理页：展示商品列表，维护宠物商品信息与上下架](docs/images/05-shang-pin-guan-li.png)
 
 订单管理页：查看订单列表，处理订单发货与删除
 
-![订单管理页：查看订单列表，处理订单发货与删除](https://code-graden-server-dev.oss-cn-beijing.aliyuncs.com/2026-04-27/a3d8fdef-fdb8-4938-8c36-474364b496d6.jpg)
+![订单管理页：查看订单列表，处理订单发货与删除](docs/images/06-ding-dan-guan-li.png)
 
 订单评价页：查看买家对订单商品的评价内容
 
-![订单评价页：查看买家对订单商品的评价内容](https://code-graden-server-dev.oss-cn-beijing.aliyuncs.com/2026-04-27/26da2ca1-f792-4221-814f-575c2d44d83a.jpg)
+![订单评价页：查看买家对订单商品的评价内容](docs/images/07-ding-dan-ping-jia.png)
 
 留言咨询页：查看用户咨询消息并回复沟通
 
-![留言咨询页：查看用户咨询消息并回复沟通](https://code-graden-server-dev.oss-cn-beijing.aliyuncs.com/2026-04-27/1d11652b-c6c2-42e6-8277-a6a398d2c19e.jpg)
+![留言咨询页：查看用户咨询消息并回复沟通](docs/images/08-liu-yan-zi-xun.png)
 
 公告管理页：展示公告列表，可对公告进行增删改操作
 
-![公告管理页：展示公告列表，可对公告进行增删改操作](https://code-graden-server-dev.oss-cn-beijing.aliyuncs.com/2026-04-27/324cf111-1208-4e54-8222-277a29fbd77a.jpg)
+![公告管理页：展示公告列表，可对公告进行增删改操作](docs/images/09-gong-gao-guan-li.png)
 
 用户管理页：查看管理商城注册用户的相关资料
 
-![用户管理页：查看管理商城注册用户的相关资料](https://code-graden-server-dev.oss-cn-beijing.aliyuncs.com/2026-04-27/142abae6-52d0-470e-8ee2-cf6ac0923202.jpg)
+![用户管理页：查看管理商城注册用户的相关资料](docs/images/10-yong-hu-guan-li.png)
 
 财务报表：查看各类销售经营的财务数据图表
 
-![财务报表：查看各类销售经营的财务数据图表](https://code-graden-server-dev.oss-cn-beijing.aliyuncs.com/2026-04-27/8e3886eb-31b4-4907-8f6f-fd7cc846a438.jpg)
+![财务报表：查看各类销售经营的财务数据图表](docs/images/11-cai-wu-bao-biao.png)
 
 
 ###### 用户小程序端
@@ -109,47 +109,47 @@
 
 注册页：填写账号密码，完成小程序新用户注册
 
-![注册页：填写账号密码，完成小程序新用户注册](https://code-graden-server-dev.oss-cn-beijing.aliyuncs.com/2026-04-27/26c919a0-f670-486f-85bd-1028fedf92e0.jpg)
+![注册页：填写账号密码，完成小程序新用户注册](docs/images/12-zhu-ce.png)
 
 登录页：输入账号密码，登录宠物销售商城小程序
 
-![登录页：输入账号密码，登录宠物销售商城小程序](https://code-graden-server-dev.oss-cn-beijing.aliyuncs.com/2026-04-27/d03e1212-ecc3-4ef5-8ee4-7a8a405efb50.jpg)
+![登录页：输入账号密码，登录宠物销售商城小程序](docs/images/13-deng-lu.png)
 
 首页：浏览店铺活动和店长推荐的宠物用品
 
-![首页：浏览店铺活动和店长推荐的宠物用品](https://code-graden-server-dev.oss-cn-beijing.aliyuncs.com/2026-04-27/0a14f593-3a8e-4afd-8c47-66158e8a68fb.jpg)
+![首页：浏览店铺活动和店长推荐的宠物用品](docs/images/14-shou-ye.png)
 
 分类页：按分类展示宠物用品，供用户浏览选购
 
-![分类页：按分类展示宠物用品，供用户浏览选购](https://code-graden-server-dev.oss-cn-beijing.aliyuncs.com/2026-04-27/bf71f614-ff62-4691-8cbf-8e13cfc8d742.jpg)
+![分类页：按分类展示宠物用品，供用户浏览选购](docs/images/15-fen-lei.png)
 
 详情页：展示金鱼饲料商品详情，可订购或加入购物车
 
-![详情页：展示金鱼饲料商品详情，可订购或加入购物车](https://code-graden-server-dev.oss-cn-beijing.aliyuncs.com/2026-04-27/4495f666-f015-4c12-8962-89c2155f42cc.jpg)
+![详情页：展示金鱼饲料商品详情，可订购或加入购物车](docs/images/16-xiang-qing.png)
 
 购物车：展示已加购的宠物商品，可调整数量后结算
 
-![购物车：展示已加购的宠物商品，可调整数量后结算](https://code-graden-server-dev.oss-cn-beijing.aliyuncs.com/2026-04-27/9d1cda9e-fa4e-47c7-8eb3-16f8c21d92cd.jpg)
+![购物车：展示已加购的宠物商品，可调整数量后结算](docs/images/17-gou-wu-che.png)
 
 结算页：确认订单商品信息，准备提交订单
 
-![结算页：确认订单商品信息，准备提交订单](https://code-graden-server-dev.oss-cn-beijing.aliyuncs.com/2026-04-27/b55894b5-cce8-495b-899f-034c212ff2c2.jpg)
+![结算页：确认订单商品信息，准备提交订单](docs/images/18-jie-suan.png)
 
 订单页：查看自己待发货状态的订单列表
 
-![订单页：查看自己待发货状态的订单列表](https://code-graden-server-dev.oss-cn-beijing.aliyuncs.com/2026-04-27/6e93b17b-4f81-4495-8331-6aa1cfba4ae6.jpg)
+![订单页：查看自己待发货状态的订单列表](docs/images/19-ding-dan.png)
 
 个人中心页：展示个人中心各类功能入口供用户操作
 
-![个人中心页：展示个人中心各类功能入口供用户操作](https://code-graden-server-dev.oss-cn-beijing.aliyuncs.com/2026-04-27/99c39702-55d9-4faf-8d28-3ca43dfaa962.jpg)
+![个人中心页：展示个人中心各类功能入口供用户操作](docs/images/20-ge-ren-zhong-xin.png)
 
 公告列表页：展示店铺公告列表，供用户查看各类公告
 
-![公告列表页：展示店铺公告列表，供用户查看各类公告](https://code-graden-server-dev.oss-cn-beijing.aliyuncs.com/2026-04-27/a0eec65f-1a45-4f64-8b3e-b0765f49b912.jpg)
+![公告列表页：展示店铺公告列表，供用户查看各类公告](docs/images/21-gong-gao-lie-biao.png)
 
 在线客服页：用户和商家在线客服咨询商品相关问题
 
-![在线客服页：用户和商家在线客服咨询商品相关问题](https://code-graden-server-dev.oss-cn-beijing.aliyuncs.com/2026-04-27/450133f9-8d60-443f-845a-3422590e55fb.jpg)
+![在线客服页：用户和商家在线客服咨询商品相关问题](docs/images/22-zai-xian-ke-fu.png)
 
 
 ## 五、主要业务流程
